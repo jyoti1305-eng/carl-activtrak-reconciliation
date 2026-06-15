@@ -4,3 +4,4 @@ openpyxl
 gunicorn
 google-cloud-storage
 google-cloud-aiplatform
+xlrd>=2.0.1
