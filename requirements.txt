@@ -1,0 +1,6 @@
+Flask
+pandas
+openpyxl
+gunicorn
+google-cloud-storage
+google-cloud-aiplatform

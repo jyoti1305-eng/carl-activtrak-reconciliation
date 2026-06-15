@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CARL vs ActivTrak Reconciliation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+          <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>CARL vs ActivTrak Reconciliation</h1>
+        
+    </div>
+
+   <form id="reportForm"
+      enctype="multipart/form-data">
+
+        <div class="upload-section">
+
+           <div class="upload-box" id="carlDrop">
+
+    <h3>📁 CARL LR File</h3>
+
+    <input
+        type="file"
+        name="carl"
+        id="carlFile"
+        required
+    >
+
+    <p>Drag & Drop or Browse</p>
+
+</div>
+
+           <div class="upload-box" id="activDrop">
+
+    <h3>⏱ ActivTrak  File</h3>
+
+    <input
+        type="file"
+        name="activ"
+        id="activFile"
+        required
+    >
+
+    <p>Drag & Drop or Browse</p>
+
+</div>
+
+        </div>
+
+        <div class="filters">
+
+           <div>
+
+    <label>Employee</label>
+
+   <select
+    name="employee"
+    id="employeeDropdown"
+>
+
+    <option value="ALL">
+        All Employees
+    </option>
+
+    {% for emp in employees %}
+        <option value="{{ emp }}">
+            {{ emp }}
+        </option>
+    {% endfor %}
+
+</select>
+
+</div>
+
+          
+
+        </div>
+
+        <div class="filters">
+
+            <div>
+
+                <label>Date Filter</label>
+
+              <select name="date_filter" id="dateFilter">
+
+    <option value="ALL">
+        All Dates
+    </option>
+
+    <option value="TODAY">
+        Today
+    </option>
+
+    <option value="YESTERDAY">
+        Yesterday
+    </option>
+
+    <option value="LAST7">
+        Last 7 Days
+    </option>
+
+    <option value="LAST30">
+        Last 30 Days
+    </option>
+
+    <option value="LAST90">
+        Last 3 Months
+    </option>
+
+    <option value="REVIEW">
+        Review Required Only
+    </option>
+
+    <option value="CUSTOM">
+        Custom Range
+    </option>
+
+</select>
+            </div>
+
+          <div id="startDateDiv" style="display:none;">
+
+    <label>Start Date</label>
+
+    <input type="date" name="start_date">
+
+</div>
+
+<div id="endDateDiv" style="display:none;">
+
+    <label>End Date</label>
+
+    <input type="date" name="end_date">
+
+</div>
+
+        </div>
+
+        <button class="generate-btn"
+                type="submit">
+
+            Generate Report
+
+        </button>
+        <div id="reportResult"></div>
+
+      <br>
+
+  </div>
+
+
+
+</form>
+
+ 
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
